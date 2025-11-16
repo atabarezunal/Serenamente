@@ -13,6 +13,6 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
+Route::view('/font-size', 'font-size')->name('font-size.mostrar');
+Route::view('/', 'home')->name('home.mostrar');
