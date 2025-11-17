@@ -46,6 +46,13 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(RouteServiceProvider::HOME);
+        // Guardamos el ID del usuario para el callback de Google
+        session(['user_id_for_token' => $user->id]);
+
+        // Guardamos hacia dónde debe redirigir después del login con Google
+        session(['redirect_after_google_auth' => RouteServiceProvider::HOME]);
+
+        return redirect('/google-auth');
+
     }
 }
