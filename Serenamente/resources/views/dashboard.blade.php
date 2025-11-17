@@ -43,7 +43,7 @@
         }
 
         .welcome-title {
-            font-size: 26px;
+            font-size: 26px;z
             font-weight: bold;
         }
 
@@ -98,6 +98,18 @@
                     <h3 class="text-lg font-bold text-vino-dark mb-2">Soporte Técnico</h3>
                     <p class="text-gray-600 mb-4">¿Necesitas ayuda? Nuestro equipo está para ti.</p>
                     <a href="#" class="btn-dashboard inline-block">Solicitar soporte</a>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-lg font-bold text-vino-dark mb-2">Accesibilidad</h3>
+                    <p class="text-gray-600 mb-4">¿Deseas cambiar alguna configuracion?</p>
+                    <a href="{{route('font-size.mostrar') }}" class="btn-dashboard inline-block">Ir a Confirguracion</a>
+                </div>
+
+                <div class="card">
+                    <h3 class="text-lg font-bold text-vino-dark mb-2">Mi Calendario</h3>
+                    <p class="text-gray-600 mb-4">Consulta tu Calendario</p>
+                    <a href="{{route('calendar.mostrar') }}" class="btn-dashboard inline-block">Ir a Calendario</a>
                 </div>
 
             </div>
