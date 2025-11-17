@@ -13,8 +13,6 @@ use App\Http\Controllers\RecordatorioMedicoController;
 |
 */
 
-Route::view('/font-size', 'font-size')->name('font-size.mostrar');
-
 
 Route::get('/', function () {
     return redirect()->route('dashboard');
@@ -35,6 +33,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Recordatorios médicos
     Route::resource('recordatorios', RecordatorioMedicoController::class);
+
+    //Accesibilidad
+    Route::view('/font-size', 'font-size')->name('font-size.mostrar');
 });
 
 // Auth Breeze

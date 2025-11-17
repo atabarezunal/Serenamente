@@ -14,6 +14,8 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
+
+    
     <body class="font-sans antialiased">
         <div class="min-h-screen bg-gray-100">
             @include('layouts.navigation')
@@ -32,5 +34,87 @@
                 {{ $slot }}
             </main>
         </div>
+
+
+        <script>
+            (function(){
+            // Crea el store cuando Alpine se inicialice.
+            function createFontStore() {
+                document.addEventListener('alpine:init', () => {
+                Alpine.store('font', {
+                    size: parseInt(localStorage.getItem('fontSize')) || 16,
+
+                    // init será llamado automáticamente por Alpine cuando el store exista
+                    init() {
+                    document.documentElement.style.fontSize = this.size + 'px';
+                    },
+
+                    apply() {
+                    document.documentElement.style.fontSize = this.size + 'px';
+                    localStorage.setItem('fontSize', this.size);
+                    },
+
+                    set(size) {
+                    this.size = Number(size);
+                    this.apply();
+                    },
+
+                    increase() {
+                    this.set(this.size + 2);
+                    },
+
+                    decrease() {
+                    this.set(this.size - 2);
+                    },
+
+                    reset() {
+                    this.set(16);
+                    }
+                });
+                });
+
+                // Si Alpine ya se inicializó antes de que este script corra, crea el store manualmente.
+                if (window.Alpine && !Alpine.store || (window.Alpine && !Alpine.store('font') && typeof Alpine.store === 'function')) {
+                try {
+                    // si alpine ya arrancó, usamos Alpine.store directamente
+                    if (window.Alpine && typeof Alpine.store === 'function') {
+                    Alpine.store('font', {
+                        size: parseInt(localStorage.getItem('fontSize')) || 16,
+                        init() { document.documentElement.style.fontSize = this.size + 'px'; },
+                        apply() { document.documentElement.style.fontSize = this.size + 'px'; localStorage.setItem('fontSize', this.size); },
+                        set(size) { this.size = Number(size); this.apply(); },
+                        increase() { this.set(this.size + 2); },
+                        decrease() { this.set(this.size - 2); },
+                        reset() { this.set(16); }
+                    });
+                    // Apply once immediately
+                    Alpine.store('font').init();
+                    }
+                } catch (e) {
+                    // no hacer nada si falla (evita romper la página)
+                    console.warn('No se pudo inicializar Alpine store ahora:', e);
+                }
+                }
+            }
+
+            createFontStore();
+
+            // Si usas Inertia/Turbo (navegación SPA), aplicar el tamaño en cada navegación
+            // Escuchamos varios eventos comunes para mayor compatibilidad.
+            const inertiaEvents = ['inertia:navigate', 'inertia:finish', 'turbo:load', 'turbolinks:load', 'DOMContentLoaded'];
+            inertiaEvents.forEach(ev => {
+                document.addEventListener(ev, () => {
+                try {
+                    const s = Alpine && Alpine.store && Alpine.store('font');
+                    if (s && typeof s.apply === 'function') s.apply();
+                } catch (err) { /* noop */ }
+                });
+            });
+
+            })();
+        </script>
+
+
+
     </body>
 </html>
