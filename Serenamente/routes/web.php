@@ -9,13 +9,17 @@ use App\Http\Controllers\RecordatorioMedicoController;
 | Web Routes
 |--------------------------------------------------------------------------
 |
-| Aquí se registran las rutas de tu aplicación.
+| Aquí se registran las rutas principales de la aplicación.
 |
 */
 
-// Rutas del PR de tu compañero
 Route::view('/font-size', 'font-size')->name('font-size.mostrar');
-Route::view('/', 'home')->name('home.mostrar');
+
+
+Route::get('/', function () {
+    return redirect()->route('dashboard');
+})->middleware('auth');
+
 
 // Rutas protegidas por login
 Route::middleware(['auth', 'verified'])->group(function () {
