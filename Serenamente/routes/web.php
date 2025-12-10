@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\RecordatorioMedicoController;
+use App\Http\Controllers\SoporteTecnicoController;
 use Google\Client;
 
 
@@ -41,6 +42,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     
     //Calendario
     Route::view('/calendar', 'calendar')->name('calendar.mostrar');
+
+    // Soporte tecnico
+    Route::resource('soporteTecnico', SoporteTecnicoController::class);
 });
 
 // Auth Breeze

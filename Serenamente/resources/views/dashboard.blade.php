@@ -97,7 +97,7 @@
                 <div class="card">
                     <h3 class="text-lg font-bold text-vino-dark mb-2">Soporte Técnico</h3>
                     <p class="text-gray-600 mb-4">¿Necesitas ayuda? Nuestro equipo está para ti.</p>
-                    <a href="#" class="btn-dashboard inline-block">Solicitar soporte</a>
+                    <a href="{{ route('soporteTecnico.index') }}" class="btn-dashboard inline-block">Solicitar soporte</a>
                 </div>
 
                 <div class="card">
